@@ -1,29 +1,15 @@
 {
   "name": "scaleflow-skills",
+  "description": "ScaleFlow's Claude skill marketplace. Ships sf-funnel — a landing-page funnel builder & analyzer.",
   "owner": {
     "name": "ScaleFlow",
     "url": "https://github.com/scaleflow-solutions"
   },
   "plugins": [
     {
-      "name": "scaleflow-creative-suite",
-      "source": "./scaleflow-creative-suite",
-      "description": "Core creative pipeline: brief analysis, copywriting, visual direction, AI prompt engineering, and video storyboarding"
-    },
-    {
-      "name": "scaleflow-production-ops",
-      "source": "./scaleflow-production-ops",
-      "description": "Production operations: Weavy workflow design, credit budgeting, creative QA, export specs, and SOP documentation"
-    },
-    {
-      "name": "scaleflow-client-delivery",
-      "source": "./scaleflow-client-delivery",
-      "description": "Client delivery: presentation decks and post-project reporting"
-    },
-    {
       "name": "sf-funnel",
       "source": "./sf-funnel",
-      "description": "Landing-page funnel architect: build high-converting pages (host stack / Next.js) and audit existing pages + checkout against proven CRO principles. Adds /sf-funnel:build and /sf-funnel:analyze"
+      "description": "Landing-page funnel builder & analyzer: build a high-converting page, or audit an existing page + checkout against proven CRO principles. Adds /sf-funnel:build and /sf-funnel:analyze."
     }
   ]
 }

@@ -1,147 +1,83 @@
-# ScaleFlow Skills
+# sf-funnel — landing pages that convert, just by talking to Claude
 
-AI-powered creative production skills for Claude. Built for creative agencies and production teams running campaigns on [Weavy AI](https://weavy.ai).
+**Built by [ScaleFlow](https://github.com/scaleflow-solutions).** Tell Claude about your offer and **sf-funnel** turns it into a high-converting landing page — or takes the page you already have and tells you exactly why it isn't converting and how to fix it.
 
-13 skills across 4 packs — campaign creative from brief to delivery, plus landing-page funnels.
-
----
-
-## How It Works
-
-```
-Brief → Creative Direction → Production → Delivery
-```
-
-| Phase | Skills | Output |
-|-------|--------|--------|
-| **Understand the brief** | Brief Analyzer | Structured creative direction document |
-| **Define the creative** | Moodboard Curator, Copy Engine | Visual direction + platform copy |
-| **Plan the production** | Prompt Architect, Storyboard Writer, Workflow Architect | Model-ready prompts, shot lists, Weavy canvas blueprints |
-| **Manage the budget** | Credit Optimizer | Credit budget with model recommendations |
-| **Execute & QA** | Creative Review, Asset Spec | QA verdicts + export specs |
-| **Deliver** | Deck Creator, Report Builder, SOP Writer | Presentations, reports, repeatable SOPs |
-
-Each skill reads upstream outputs automatically — Brief Analyzer feeds Prompt Architect, which feeds Storyboard Writer, and so on. Use them individually or as a full pipeline.
+No marketing degree required. sf-funnel asks you the right questions, then does the work for you, using the same proven conversion principles the pros use (Alex Hormozi's Value Equation, the 7-step landing-page framework, and more).
 
 ---
 
-## 4 Packs — 13 Skills
+## What it does
 
-### Creative Suite (5 skills)
+There are two ways to use it — just say what you want:
 
-| Skill | Purpose | Key Output |
-|-------|---------|------------|
-| **Brief Analyzer** | Breaks down client briefs into structured creative direction with Weavy pipeline recommendations | `.docx` Creative Direction Document |
-| **Copy Engine** | Generates platform-specific ad copy with brand voice control and character limit validation | `.docx` Copy Package |
-| **Moodboard Curator** | Curates visual direction boards with reference imagery and style parameters | `.docx` Visual Direction Document |
-| **Prompt Architect** | Engineers production-ready prompts optimized for Flux, Ideogram, Kling, Runway, and 100+ Weavy models | `.docx` Prompt Package |
-| **Storyboard Writer** | Creates shot-by-shot video storyboards with per-shot Weavy pipeline mapping | `.docx` Storyboard |
+### 🛠️ Build me a page
+Say something like *"build my landing page."*
 
-### Production Ops (5 skills)
+It interviews you one question at a time — your offer, who it's for, what proof you have, and the single action you want visitors to take — writes the plan into a simple file called `FUNNEL.md`, then designs and builds the page for you.
 
-| Skill | Purpose | Key Output |
-|-------|---------|------------|
-| **Workflow Architect** | Designs node-by-node Weavy canvas workflows — translates deliverables into concrete production blueprints | `.md` Workflow Blueprint |
-| **Credit Optimizer** | Plans and optimizes AI credit budgets across 90+ models with plan tier comparisons | `.docx` Credit Budget |
-| **Creative Review** | QA reviews generated assets against the brief, brand guidelines, and technical specs | `.docx` Creative Review |
-| **Asset Spec** | Generates export specifications with dimensions, formats, naming conventions, and folder structures | `.docx` Asset Spec |
-| **SOP Writer** | Documents repeatable workflows as step-by-step SOPs with Weavy node workflow maps | `.docx` Standard Operating Procedure |
+### 🔎 Check my page
+Say something like *"audit this landing page: https://yoursite.com."*
 
-### Client Delivery (2 skills)
-
-| Skill | Purpose | Key Output |
-|-------|---------|------------|
-| **Deck Creator** | Builds client presentation decks with 6 visual styles, speaker notes, and brand styling | `.pptx` Presentation Deck |
-| **Report Builder** | Generates post-project reports with deliverables inventory, credit usage, and recommendations | `.docx` Project Report |
-
-### Funnel (1 skill)
-
-| Skill | Purpose | Key Output |
-|-------|---------|------------|
-| **sf-funnel** | Builds high-converting landing-page funnels on your stack (Next.js fallback) and audits existing pages + checkout against proven CRO principles (Value Equation, attention ratio, 7-step framework). Formerly `sf-lp-builder`. | Live page / `FUNNEL.md` strategy + audit report |
-
-Adds the `/sf-funnel:build` and `/sf-funnel:analyze` slash commands (Claude Code & Cowork). On claude.ai it runs as a standalone skill (no commands) — see Install.
-
----
-
-## Shared Resources
-
-All skills draw from a common resource layer:
-
-| Resource | What It Contains |
-|----------|-----------------|
-| `shared/brand-profile-template.md` | Brand identity template — colors, typography, logo, tone of voice |
-| `shared/generate_branded_docx.py` | Branded `.docx` generator used by 9 skills |
-| `shared/weavy-nodes-and-models-reference.md` | Complete Weavy platform reference — 100+ models, 30+ free nodes, editor & canvas operations |
-
----
-
-## Scripts
-
-5 production scripts bundled with their skills:
-
-| Script | Skill | What It Does |
-|--------|-------|-------------|
-| `calculate_budget.py` | Credit Optimizer | Calculates credit costs from a deliverables JSON |
-| `validate_copy_lengths.py` | Copy Engine | Validates copy against 22 platform character limits |
-| `validate_assets.py` | Asset Spec | Validates exported files against spec (dimensions, format, DPI) |
-| `check_image_specs.py` | Creative Review | Technical QA on images with auto platform suggestions |
-| `generate_pptx.py` | Deck Creator | Generates branded PowerPoint from JSON slide data |
+It opens your page (and clicks through to your checkout), scores it on the things that matter most for conversions, and hands you a short, prioritized list of fixes — **biggest problem first** — in plain English.
 
 ---
 
 ## Install
 
-### Claude.ai
-1. Download this repo as a `.zip`
-2. Go to **Settings** → **Skills**
-3. Upload the zip
+Pick how you use Claude:
 
-For **sf-funnel**, download its dedicated `sf-funnel.zip` from [Releases](../../releases) instead — it's a single, ready-to-upload skill folder (published on each `sf-funnel-v*` tag).
+### Using Claude Code (on your computer)
+Paste these two commands, one at a time:
 
-### Claude Code
-Place the skill folders in your Claude Code skills directory.
+```
+/plugin marketplace add scaleflow-solutions/scaleflow-skills
+/plugin install sf-funnel@scaleflow-skills
+```
 
-### Cowork
-1. Open **Cowork** → **Settings** → **Plugins**
-2. Add marketplace: `scaleflow-solutions/scaleflow-skills`
-3. Install the packs you need
+That's it. Now just tell Claude *"build my landing page"* or *"audit https://yoursite.com"* — or use the shortcuts **`/sf-funnel:build`** and **`/sf-funnel:analyze`**.
+
+### Using Claude on the web or desktop app (claude.ai)
+1. Download **`sf-funnel.zip`** from the [latest release](../../releases/latest).
+2. In Claude, open **Settings → Skills** (it may be labelled **Capabilities**).
+3. Upload the zip.
+
+Then just say *"build my landing page"* in any chat. (On claude.ai the `/sf-funnel:` shortcuts aren't available — talking to it works exactly the same.)
+
+### Using Claude in Cowork (for teams)
+Ask your workspace admin to add the marketplace **`scaleflow-solutions/scaleflow-skills`** and switch on **sf-funnel** for the team. Then use it just like in Claude Code.
 
 ---
 
-## Structure
+## How to use it
 
-```
-scaleflow-skills/
-├── scaleflow-creative-suite/
-│   └── skills/
-│       ├── brief-analyzer/
-│       ├── copy-engine/
-│       ├── moodboard-curator/
-│       ├── prompt-architect/
-│       └── storyboard-writer/
-├── scaleflow-production-ops/
-│   └── skills/
-│       ├── workflow-architect/
-│       ├── credit-optimizer/
-│       ├── creative-review/
-│       ├── asset-spec/
-│       └── sop-writer/
-├── scaleflow-client-delivery/
-│   └── skills/
-│       ├── deck-creator/
-│       └── report-builder/
-├── sf-funnel/
-│   ├── skills/sf-funnel/
-│   └── commands/          (/sf-funnel:build, /sf-funnel:analyze)
-└── shared/
-    ├── brand-profile-template.md
-    ├── generate_branded_docx.py
-    └── weavy-nodes-and-models-reference.md
-```
+You don't need to remember any commands — **just talk to Claude in plain language:**
+
+- *"Build a landing page for my online course."*
+- *"My page isn't converting — can you audit it? Here's the link…"*
+- *"Help me plan the funnel for my new offer."*
+
+It takes the lead from there: asks what it needs, writes down the strategy, and either builds the page or hands you the fixes.
 
 ---
 
-## License
+## Optional power-ups (Claude Code & Cowork)
 
-MIT — Built by [ScaleFlow](https://github.com/scaleflow-solutions)
+sf-funnel works great on its own. For the sharpest possible results you can add these free companions — sf-funnel uses them automatically when they're installed, and quietly does the job itself when they're not:
+
+| Add-on | What it adds | Install (paste in Claude Code) |
+|--------|--------------|--------------------------------|
+| **marketing-skills** | Expert copywriting + conversion checklists | `/plugin marketplace add coreyhaines31/marketingskills` then `/plugin install marketing-skills@marketingskills` |
+| **ui-ux-designer** | Sharper visual design when building a page | `/plugin marketplace add softaworks/agent-toolkit` then `/plugin install agent-ui-ux-designer@agent-toolkit` |
+| **playwright** | Lets it open and inspect live web pages when auditing | `/plugin install playwright@claude-plugins-official` |
+
+---
+
+## What you'll get
+
+- **`FUNNEL.md`** — a clear, written strategy for your page (offer, audience, proof, and the plan) that you can keep and reuse.
+- **A built landing page** — designed to convert and ready to launch, matched to your existing website if you have one.
+- **An audit report** — when checking an existing page: a scorecard plus a prioritized, plain-English list of fixes.
+
+---
+
+*Made by ScaleFlow · MIT licensed.*
