@@ -1,6 +1,6 @@
 # ScaleFlow Skills
 
-**A collection of skills for Claude, built by [ScaleFlow](https://github.com/scaleflow-solutions).**
+**A collection of skills for Claude, built by [ScaleFlow](https://scaleflow.digital) — and a product of [ScaleFlow Academy](https://academy.scaleflow.digital).**
 
 Skills give Claude ready-made abilities for specific jobs. Add this collection to Claude once, switch on the skill you need, and just talk to it in plain language — no setup, no marketing degree. More skills land here over time.
 
@@ -85,4 +85,4 @@ Adding a new skill = a new folder under `plugins/` (with its own `skills/`) plus
 
 ---
 
-*Made by ScaleFlow · MIT licensed.*
+*Made by [ScaleFlow](https://scaleflow.digital) · a product of [ScaleFlow Academy](https://academy.scaleflow.digital) · MIT licensed.*
