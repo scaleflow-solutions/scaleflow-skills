@@ -1,0 +1,46 @@
+name: Release ScaleFlow Skills (claude.ai zips)
+
+# Tag a ScaleFlow-branded release to publish claude.ai-ready skill zips:
+#   git tag scaleflow-v1.0.0 && git push origin scaleflow-v1.0.0
+# Every skill in the marketplace is packaged into its OWN zip with the skill folder at the
+# archive root (e.g. sf-funnel/SKILL.md ...) — which is what claude.ai's Settings -> Skills
+# uploader expects — and all are attached to the GitHub Release.
+
+on:
+  push:
+    tags:
+      - "scaleflow-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Package every skill (folder at zip root)
+        run: |
+          mkdir -p dist
+          count=0
+          for skilldir in plugins/*/skills/*/; do
+            [ -f "${skilldir}SKILL.md" ] || continue
+            name=$(basename "$skilldir")
+            parent=$(dirname "${skilldir%/}")
+            ( cd "$parent" && zip -rq "$GITHUB_WORKSPACE/dist/${name}.zip" "$name" -x '*/.DS_Store' '*/.git/*' )
+            echo "packaged ${name}.zip"
+            count=$((count + 1))
+          done
+          echo "Packaged ${count} skill(s):"
+          ls -la dist
+
+      - name: Attach all skill zips to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          body: |
+            ScaleFlow Skills release. Each skill is published below as its own `<skill>.zip`.
+            For **claude.ai**: download the skill you want and upload it in Settings -> Skills.
+            Claude Code / Cowork users install via the marketplace (see the README).
