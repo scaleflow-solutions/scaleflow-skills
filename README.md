@@ -4,6 +4,8 @@
 
 Skills give Claude ready-made abilities for specific jobs. Add this collection to Claude once, switch on the skill you need, and just talk to it in plain language — no setup, no marketing degree. More skills land here over time.
 
+> ⭐ **Find these useful?** [Star the repo](https://github.com/scaleflow-solutions/scaleflow-skills) — it helps other founders discover them.
+
 ---
 
 ## Skills in this collection
