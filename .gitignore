@@ -1,34 +1,16 @@
 # macOS
 .DS_Store
 
+# Build artifact — the claude.ai skill zip is produced by CI, not committed
+sf-funnel.zip
+*.skill
+
 # Python
 __pycache__/
 *.pyc
-*.pyo
-*.egg-info/
-dist/
-build/
-*.egg
 
-# Virtual environments
-venv/
-.venv/
-env/
-
-# IDE
+# Editors
 .vscode/
 .idea/
 *.swp
-*.swo
 *~
-
-# Temp / scratch files
-*.tmp
-*.bak
-find_md032.py
-
-# Generated documents (user workspace output, not source)
-brand-assets/
-brand-profile.md
-*.docx
-!shared/generate_branded_docx.py
