@@ -22,7 +22,7 @@ jobs:
 
       - name: Package skill (folder at zip root)
         run: |
-          cd sf-funnel/skills
+          cd plugins/sf-funnel/skills
           zip -r "$GITHUB_WORKSPACE/sf-funnel.zip" sf-funnel \
             -x '*/.DS_Store' '*/.git/*'
           unzip -l "$GITHUB_WORKSPACE/sf-funnel.zip"

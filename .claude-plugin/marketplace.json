@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "sf-funnel",
-      "source": "./sf-funnel",
+      "source": "./plugins/sf-funnel",
       "description": "Landing-page funnel builder & analyzer: build a high-converting page, or audit an existing page + checkout against proven CRO principles. Adds /sf-funnel:build and /sf-funnel:analyze."
     }
   ]

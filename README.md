@@ -1,82 +1,87 @@
-# sf-funnel — landing pages that convert, just by talking to Claude
+# ScaleFlow Skills
 
-**Built by [ScaleFlow](https://github.com/scaleflow-solutions).** Tell Claude about your offer and **sf-funnel** turns it into a high-converting landing page — or takes the page you already have and tells you exactly why it isn't converting and how to fix it.
+**A collection of skills for Claude, built by [ScaleFlow](https://github.com/scaleflow-solutions).**
 
-No marketing degree required. sf-funnel asks you the right questions, then does the work for you, using the same proven conversion principles the pros use (Alex Hormozi's Value Equation, the 7-step landing-page framework, and more).
+Skills give Claude ready-made abilities for specific jobs. Add this collection to Claude once, switch on the skill you need, and just talk to it in plain language — no setup, no marketing degree. More skills land here over time.
 
 ---
 
-## What it does
+## Skills in this collection
 
-There are two ways to use it — just say what you want:
+| Skill | What it does | Talk to it / shortcuts |
+|-------|--------------|------------------------|
+| **sf-funnel** | Turns your offer into a high-converting **landing page** from a short interview — or **audits** a page you already have (and its checkout) and hands you a prioritized, plain-English list of fixes. Built on proven conversion principles (Alex Hormozi's Value Equation, the 7-step landing-page framework, and more). | *"build my landing page"* · *"audit https://yoursite.com"* · `/sf-funnel:build` · `/sf-funnel:analyze` |
 
-### 🛠️ Build me a page
-Say something like *"build my landing page."*
-
-It interviews you one question at a time — your offer, who it's for, what proof you have, and the single action you want visitors to take — writes the plan into a simple file called `FUNNEL.md`, then designs and builds the page for you.
-
-### 🔎 Check my page
-Say something like *"audit this landing page: https://yoursite.com."*
-
-It opens your page (and clicks through to your checkout), scores it on the things that matter most for conversions, and hands you a short, prioritized list of fixes — **biggest problem first** — in plain English.
+*(More skills coming — each new one shows up here as its own row.)*
 
 ---
 
 ## Install
 
-Pick how you use Claude:
+Add the collection to Claude **once**, then install whichever skill you want from the table. Pick how you use Claude:
 
-### Using Claude Code (on your computer)
-Paste these two commands, one at a time:
+### Claude Code (on your computer)
+Paste these, one at a time:
 
 ```
 /plugin marketplace add scaleflow-solutions/scaleflow-skills
 /plugin install sf-funnel@scaleflow-skills
 ```
 
-That's it. Now just tell Claude *"build my landing page"* or *"audit https://yoursite.com"* — or use the shortcuts **`/sf-funnel:build`** and **`/sf-funnel:analyze`**.
+Installing another skill later is the same: `/plugin install <skill-name>@scaleflow-skills`.
 
-### Using Claude on the web or desktop app (claude.ai)
-1. Download **`sf-funnel.zip`** from the [latest release](../../releases/latest).
-2. In Claude, open **Settings → Skills** (it may be labelled **Capabilities**).
+### Claude on the web or desktop (claude.ai)
+claude.ai installs one skill at a time:
+1. Download the skill's zip from the [latest release](../../releases/latest) — for sf-funnel that's **`sf-funnel.zip`**.
+2. In Claude, open **Settings → Skills** (sometimes called **Capabilities**).
 3. Upload the zip.
 
-Then just say *"build my landing page"* in any chat. (On claude.ai the `/sf-funnel:` shortcuts aren't available — talking to it works exactly the same.)
-
-### Using Claude in Cowork (for teams)
-Ask your workspace admin to add the marketplace **`scaleflow-solutions/scaleflow-skills`** and switch on **sf-funnel** for the team. Then use it just like in Claude Code.
+### Claude in Cowork (for teams)
+Ask your workspace admin to add the marketplace **`scaleflow-solutions/scaleflow-skills`** and switch on the skills your team needs.
 
 ---
 
-## How to use it
+## How to use a skill
 
-You don't need to remember any commands — **just talk to Claude in plain language:**
+You don't need to memorize commands — **just talk to Claude:**
 
 - *"Build a landing page for my online course."*
 - *"My page isn't converting — can you audit it? Here's the link…"*
-- *"Help me plan the funnel for my new offer."*
 
-It takes the lead from there: asks what it needs, writes down the strategy, and either builds the page or hands you the fixes.
+Claude takes it from there. (In Claude Code you can also use a skill's shortcuts, e.g. `/sf-funnel:build`.)
 
 ---
 
 ## Optional power-ups (Claude Code & Cowork)
 
-sf-funnel works great on its own. For the sharpest possible results you can add these free companions — sf-funnel uses them automatically when they're installed, and quietly does the job itself when they're not:
+Some skills do even better with these free companions installed — used automatically when present, skipped gracefully when not:
 
-| Add-on | What it adds | Install (paste in Claude Code) |
-|--------|--------------|--------------------------------|
-| **marketing-skills** | Expert copywriting + conversion checklists | `/plugin marketplace add coreyhaines31/marketingskills` then `/plugin install marketing-skills@marketingskills` |
-| **ui-ux-designer** | Sharper visual design when building a page | `/plugin marketplace add softaworks/agent-toolkit` then `/plugin install agent-ui-ux-designer@agent-toolkit` |
-| **playwright** | Lets it open and inspect live web pages when auditing | `/plugin install playwright@claude-plugins-official` |
+| Add-on | Helps with | Install (paste in Claude Code) |
+|--------|-----------|--------------------------------|
+| **marketing-skills** | Expert copywriting + conversion checklists (sf-funnel) | `/plugin marketplace add coreyhaines31/marketingskills` then `/plugin install marketing-skills@marketingskills` |
+| **ui-ux-designer** | Sharper visual design when building pages (sf-funnel) | `/plugin marketplace add softaworks/agent-toolkit` then `/plugin install agent-ui-ux-designer@agent-toolkit` |
+| **playwright** | Opening & inspecting live web pages (sf-funnel audits) | `/plugin install playwright@claude-plugins-official` |
 
 ---
 
-## What you'll get
+## Repository structure
 
-- **`FUNNEL.md`** — a clear, written strategy for your page (offer, audience, proof, and the plan) that you can keep and reuse.
-- **A built landing page** — designed to convert and ready to launch, matched to your existing website if you have one.
-- **An audit report** — when checking an existing page: a scorecard plus a prioritized, plain-English list of fixes.
+A standard Claude plugin marketplace: the catalog lives at the root, each plugin sits in `plugins/`, and every plugin keeps its skills under `skills/`.
+
+```
+scaleflow-skills/
+├── .claude-plugin/
+│   └── marketplace.json          ← the catalog (lists every plugin/skill)
+└── plugins/
+    └── sf-funnel/
+        ├── .claude-plugin/
+        │   └── plugin.json        ← this plugin's manifest
+        ├── skills/
+        │   └── sf-funnel/         ← the skill (SKILL.md + references + assets)
+        └── commands/              ← /sf-funnel:build, /sf-funnel:analyze
+```
+
+Adding a new skill = a new folder under `plugins/` (with its own `skills/`) plus one line in `marketplace.json`.
 
 ---
 
