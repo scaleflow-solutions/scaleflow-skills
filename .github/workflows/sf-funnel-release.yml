@@ -1,0 +1,38 @@
+name: Release sf-funnel skill (.zip for claude.ai)
+
+# Scoped to its OWN tag prefix so it never fires on the marketplace-wide `v*` release tags.
+# Publish a claude.ai-ready zip with:  git tag sf-funnel-v1.0.0 && git push origin sf-funnel-v1.0.0
+# The archive has the skill FOLDER at its root (sf-funnel/SKILL.md ...), which is what
+# claude.ai's Settings -> Skills uploader expects.
+
+on:
+  push:
+    tags:
+      - "sf-funnel-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Package skill (folder at zip root)
+        run: |
+          cd sf-funnel/skills
+          zip -r "$GITHUB_WORKSPACE/sf-funnel.zip" sf-funnel \
+            -x '*/.DS_Store' '*/.git/*'
+          unzip -l "$GITHUB_WORKSPACE/sf-funnel.zip"
+
+      - name: Attach zip to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: sf-funnel.zip
+          body: |
+            **sf-funnel** skill — claude.ai install: download `sf-funnel.zip` below,
+            then upload it in claude.ai -> Settings -> Skills.
+
+            Claude Code / Cowork users install via the marketplace instead (see the README).
