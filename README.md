@@ -2,7 +2,7 @@
 
 AI-powered creative production skills for Claude. Built for creative agencies and production teams running campaigns on [Weavy AI](https://weavy.ai).
 
-12 skills across 3 packs — from brief to final delivery.
+13 skills across 4 packs — campaign creative from brief to delivery, plus landing-page funnels.
 
 ---
 
@@ -25,7 +25,7 @@ Each skill reads upstream outputs automatically — Brief Analyzer feeds Prompt 
 
 ---
 
-## 3 Packs — 12 Skills
+## 4 Packs — 13 Skills
 
 ### Creative Suite (5 skills)
 
@@ -53,6 +53,14 @@ Each skill reads upstream outputs automatically — Brief Analyzer feeds Prompt 
 |-------|---------|------------|
 | **Deck Creator** | Builds client presentation decks with 6 visual styles, speaker notes, and brand styling | `.pptx` Presentation Deck |
 | **Report Builder** | Generates post-project reports with deliverables inventory, credit usage, and recommendations | `.docx` Project Report |
+
+### Funnel (1 skill)
+
+| Skill | Purpose | Key Output |
+|-------|---------|------------|
+| **sf-funnel** | Builds high-converting landing-page funnels on your stack (Next.js fallback) and audits existing pages + checkout against proven CRO principles (Value Equation, attention ratio, 7-step framework). Formerly `sf-lp-builder`. | Live page / `FUNNEL.md` strategy + audit report |
+
+Adds the `/sf-funnel:build` and `/sf-funnel:analyze` slash commands (Claude Code & Cowork). On claude.ai it runs as a standalone skill (no commands) — see Install.
 
 ---
 
@@ -89,6 +97,8 @@ All skills draw from a common resource layer:
 2. Go to **Settings** → **Skills**
 3. Upload the zip
 
+For **sf-funnel**, download its dedicated `sf-funnel.zip` from [Releases](../../releases) instead — it's a single, ready-to-upload skill folder (published on each `sf-funnel-v*` tag).
+
 ### Claude Code
 Place the skill folders in your Claude Code skills directory.
 
@@ -121,6 +131,9 @@ scaleflow-skills/
 │   └── skills/
 │       ├── deck-creator/
 │       └── report-builder/
+├── sf-funnel/
+│   ├── skills/sf-funnel/
+│   └── commands/          (/sf-funnel:build, /sf-funnel:analyze)
 └── shared/
     ├── brand-profile-template.md
     ├── generate_branded_docx.py

@@ -19,6 +19,11 @@
       "name": "scaleflow-client-delivery",
       "source": "./scaleflow-client-delivery",
       "description": "Client delivery: presentation decks and post-project reporting"
+    },
+    {
+      "name": "sf-funnel",
+      "source": "./sf-funnel",
+      "description": "Landing-page funnel architect: build high-converting pages (host stack / Next.js) and audit existing pages + checkout against proven CRO principles. Adds /sf-funnel:build and /sf-funnel:analyze"
     }
   ]
 }
