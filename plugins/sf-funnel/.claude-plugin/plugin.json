@@ -1,7 +1,6 @@
 {
   "name": "sf-funnel",
   "description": "Landing-page funnel architect: runs a rigorous interview, writes FUNNEL.md, builds the page on your stack (Next.js fallback), or audits an existing page + checkout against proven CRO principles (Value Equation, attention ratio, 7-step framework, 15 essential elements). Formerly sf-lp-builder.",
-  "version": "1.0.0",
   "author": {
     "name": "ScaleFlow"
   }
